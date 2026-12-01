@@ -5,8 +5,11 @@
 /dist/
 /objects/
 /build/objects/
+/build/dmg/
 /build/*.dictionary
 /build/Persian-English-Dictionary.xml
+/build/Info.generated.plist
+/build/.built
 
 # Compiled dictionary bundles are release artifacts, never source
 *.dictionary
