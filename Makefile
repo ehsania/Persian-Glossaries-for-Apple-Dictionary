@@ -21,11 +21,12 @@ SUMS        := $(DIST_DIR)/SHA256SUMS
 DDK ?= /Library/Developer/Extras/Dictionary Development Kit
 DESTINATION_FOLDER ?= $(HOME)/Library/Dictionaries
 DICTIONARIES_DIR ?= /Library/Dictionaries
+BUNDLE_ICON := packaging/dmg/icon.icns
 
-# Use a real drop target only when the system folder exists. Otherwise the DMG
-# shows explicit manual instructions instead of a broken symlink.
-DMG_BACKGROUND := $(if $(wildcard $(DICTIONARIES_DIR)),packaging/dmg/background.png,packaging/dmg/background-instructions.png)
-DMG_EXTRA_ICON := $(if $(wildcard $(DICTIONARIES_DIR)),--icon "Dictionaries" 540 205,)
+# The DMG always shows the Dictionaries drop target. If /Library/Dictionaries
+# is missing on a user's Mac, the background art and README explain what to do.
+DMG_BACKGROUND := packaging/dmg/bg.png
+DMG_EXTRA_ICON := --icon "Dictionaries" 540 205
 
 .PHONY: all build install uninstall zip dmg dist clean check-tools
 
@@ -35,12 +36,14 @@ build: $(BUILD_STAMP)
 
 $(BUILD_STAMP): $(BUILD_DIR)/Info.generated.plist \
 		$(wildcard data/*.xml) \
-		$(BUILD_DIR)/DefaultStyle.css $(BUILD_DIR)/Info.plist $(BUILD_DIR)/Makefile
+		$(BUILD_DIR)/DefaultStyle.css $(BUILD_DIR)/Info.plist $(BUILD_DIR)/Makefile \
+		$(BUNDLE_ICON) scripts/apply_bundle_icon.sh
 	python3 scripts/assemble.py --out "$(BUILD_DIR)/Persian-English-Dictionary.xml"
 	xmllint --noout "$(BUILD_DIR)/Persian-English-Dictionary.xml"
 	$(MAKE) -C "$(BUILD_DIR)" all \
 		DICT_BUILD_TOOL_DIR="$(DDK)" \
 		PLIST_PATH="Info.generated.plist"
+	scripts/apply_bundle_icon.sh "$(OBJECTS_DIR)/$(BUNDLE)" "$(BUNDLE_ICON)"
 	@touch "$@"
 
 $(BUILD_DIR)/Info.generated.plist: $(BUILD_DIR)/Info.plist
@@ -69,7 +72,7 @@ dmg: build $(DMG_BACKGROUND)
 	@rm -rf "$(BUILD_DIR)/dmg"
 	@mkdir -p "$(BUILD_DIR)/dmg"
 	@ditto "$(OBJECTS_DIR)/$(BUNDLE)" "$(BUILD_DIR)/dmg/$(BUNDLE)"
-	@if [ -d "$(DICTIONARIES_DIR)" ]; then ln -sfn "$(DICTIONARIES_DIR)" "$(BUILD_DIR)/dmg/Dictionaries"; fi
+	ln -sfn "$(DICTIONARIES_DIR)" "$(BUILD_DIR)/dmg/Dictionaries"
 	create-dmg --volname "Persian English Dictionary" \
 		--background "$(DMG_BACKGROUND)" \
 		--window-pos 200 120 --window-size 720 440 \
