@@ -40,6 +40,21 @@ brew install --cask ehsania/glossaries/persian-english-glossary
 4. If Look Up still shows an older build, quit Dictionary and the host app,
    then reopen them.
 
+### System-wide (optional, admin)
+
+Dictionary.app also reads `/Library/Dictionaries`, which makes the dictionary
+available to every user on the Mac. macOS does not always create that folder,
+so create it first and copy the bundle there:
+
+```sh
+sudo mkdir -p /Library/Dictionaries
+sudo ditto *.dictionary /Library/Dictionaries/
+```
+
+Run that from the mounted DMG. The drag-and-drop target inside the DMG is
+intentionally not a symlink, because a missing `/Library/Dictionaries` would
+leave a broken link.
+
 ## Build from source
 
 Building requires Apple's
@@ -117,6 +132,20 @@ Dictionaries Folder** استفاده کنید).
 فعال کنید.
 ۴. اگر Look Up نسخهٔ قدیمی را نشان می‌دهد، Dictionary و برنامهٔ میزبان را
 ببندید و دوباره باز کنید.
+
+### نصب سیستمی (اختیاری، نیازمند مدیر)
+
+برنامهٔ Dictionary از پوشهٔ `/Library/Dictionaries` هم می‌خواند؛ در این حالت
+واژه‌نامه برای همهٔ کاربران مک در دسترس است. macOS همیشه این پوشه را نمی‌سازد،
+پس اول آن را بسازید و بسته را کپی کنید:
+
+```sh
+sudo mkdir -p /Library/Dictionaries
+sudo ditto *.dictionary /Library/Dictionaries/
+```
+
+این دستور را از داخل DMG بازشده اجرا کنید. مقصد کشیدن در DMG عمداً symlink
+نیست، چون نبودن `/Library/Dictionaries` پیوند شکسته ایجاد می‌کند.
 
 ## ساخت از منبع
 
