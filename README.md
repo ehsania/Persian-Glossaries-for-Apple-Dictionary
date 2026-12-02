@@ -31,7 +31,7 @@ brew install --cask ehsania/glossaries/persian-english-glossary
 
 ### Manual
 
-1. Download `Persian English Dictionary.dmg` from
+1. Download `Persian-English-Dictionary.dmg` from
    [Releases](https://github.com/ehsania/Persian-Glossaries-for-Apple-Dictionary/releases).
 2. Open the DMG and follow the instructions. Move the dictionary into
    `~/Library/Dictionaries` (or use **Dictionary → File → Open Dictionaries
@@ -43,17 +43,17 @@ brew install --cask ehsania/glossaries/persian-english-glossary
 ### System-wide (optional, admin)
 
 Dictionary.app also reads `/Library/Dictionaries`, which makes the dictionary
-available to every user on the Mac. macOS does not always create that folder,
-so create it first and copy the bundle there:
+available to every user on the Mac. If that folder does not exist, create it,
+then copy the bundle from the mounted DMG:
 
 ```sh
+cd "/Volumes/Persian English Dictionary"
 sudo mkdir -p /Library/Dictionaries
 sudo ditto *.dictionary /Library/Dictionaries/
 ```
 
-Run that from the mounted DMG. The drag-and-drop target inside the DMG is
-intentionally not a symlink, because a missing `/Library/Dictionaries` would
-leave a broken link.
+The DMG has no system-wide drop target; the commands above copy the bundle
+from the mounted volume.
 
 ## Build from source
 
@@ -122,7 +122,7 @@ brew install --cask ehsania/glossaries/persian-english-glossary
 
 ### نصب دستی
 
-۱. فایل `Persian English Dictionary.dmg` را از
+۱. فایل `Persian-English-Dictionary.dmg` را از
 [Releases](https://github.com/ehsania/Persian-Glossaries-for-Apple-Dictionary/releases)
 دانلود کنید.
 ۲. فایل DMG را باز کنید و راهنمای آن را دنبال کنید. واژه‌نامه را به
@@ -136,16 +136,17 @@ Dictionaries Folder** استفاده کنید).
 ### نصب سیستمی (اختیاری، نیازمند مدیر)
 
 برنامهٔ Dictionary از پوشهٔ `/Library/Dictionaries` هم می‌خواند؛ در این حالت
-واژه‌نامه برای همهٔ کاربران مک در دسترس است. macOS همیشه این پوشه را نمی‌سازد،
-پس اول آن را بسازید و بسته را کپی کنید:
+واژه‌نامه برای همهٔ کاربران مک در دسترس است. اگر این پوشه وجود ندارد، اول آن را
+بسازید و بعد بسته را از DMG بازشده کپی کنید:
 
 ```sh
+cd "/Volumes/Persian English Dictionary"
 sudo mkdir -p /Library/Dictionaries
 sudo ditto *.dictionary /Library/Dictionaries/
 ```
 
-این دستور را از داخل DMG بازشده اجرا کنید. مقصد کشیدن در DMG عمداً symlink
-نیست، چون نبودن `/Library/Dictionaries` پیوند شکسته ایجاد می‌کند.
+DMG برای نصب سیستمی مقصد کشیدن ندارد؛ دستورهای بالا بسته را از والیوم بازشده
+کپی می‌کنند.
 
 ## ساخت از منبع
 
