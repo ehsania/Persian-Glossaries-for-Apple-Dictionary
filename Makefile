@@ -71,8 +71,8 @@ dmg: build $(DMG_BACKGROUND)
 	create-dmg --volname "Persian English Dictionary" \
 		--background "$(DMG_BACKGROUND)" \
 		--window-pos 200 120 --window-size 500 800 \
-		--icon-size 120 --text-size 14 \
-		--icon "$(BUNDLE)" 129 361 \
+		--icon-size 116 --text-size 14 \
+		--icon "$(BUNDLE)" 129 337 \
 		--hide-extension "$(BUNDLE)" \
 		--no-internet-enable \
 		"$(DMG)" "$(BUILD_DIR)/dmg"
