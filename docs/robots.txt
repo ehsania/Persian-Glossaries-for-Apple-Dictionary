@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ehsania.github.io/Persian-Glossaries-for-Apple-Dictionary/sitemap.xml
