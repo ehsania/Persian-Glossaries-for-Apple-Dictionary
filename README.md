@@ -1,8 +1,9 @@
 # Persian English Dictionary for macOS
 
-A free, open-source Persian–English glossary for Apple's **Dictionary** app and
-**Look Up**: about 156,000 English headwords with Persian meanings, subject
-labels, part-of-speech tags, and related phrases.
+A free Persian–English glossary for Apple's **Dictionary** app and **Look Up**:
+about 156,000 English headwords with Persian meanings, subject labels,
+part-of-speech tags, and related phrases. The tooling is open source; the
+dictionary content belongs to the original authors.
 
 [فارسی](#fa) · [Install](#install) · [Contribute](CONTRIBUTING.md) · [Credits](CREDITS.md)
 
@@ -91,9 +92,9 @@ templates.
 
 # فرهنگ انگلیسی–فارسی برای دیکشنری مک
 
-واژه‌نامهٔ آزاد و متن‌باز انگلیسی–فارسی برای برنامهٔ **Dictionary** و **Look Up**
-در مک: حدود ۱۵۶٬۰۰۰ سرواژهٔ انگلیسی با معنی فارسی، برچسب حوزه، نقش دستوری و
-عبارت‌های مرتبط.
+واژه‌نامهٔ آزاد انگلیسی–فارسی برای برنامهٔ **Dictionary** و **Look Up** در مک:
+حدود ۱۵۶٬۰۰۰ سرواژهٔ انگلیسی با معنی فارسی، برچسب حوزه، نقش دستوری و عبارت‌های
+مرتبط. ابزارها متن‌باز هستند؛ محتوای واژه‌نامه متعلق به نویسندگان اصلی است.
 
 [English ↑](#persian-english-dictionary-for-macos) · [نصب](#نصب) ·
 [مشارکت](CONTRIBUTING.md) · [اعتبارها](CREDITS.md)
