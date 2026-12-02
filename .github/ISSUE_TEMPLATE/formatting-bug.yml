@@ -1,0 +1,62 @@
+name: Formatting bug / اشکال قالب‌بندی
+description: Report a broken layout, tag, or link in the dictionary.
+title: "[formatting] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. A screenshot and the exact headword help a lot.
+
+  - type: input
+    id: headword
+    attributes:
+      label: Headword / سرواژه
+      description: The entry where the problem appears.
+      placeholder: life
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: What is wrong? / مشکل چیست؟
+      options:
+        - Persian text direction / جهت متن فارسی
+        - Part-of-speech tag / نقش دستوری
+        - Related-phrase link / لینک عبارت مرتبط
+        - Fonts or spacing / فونت و فاصله
+        - Missing or broken content / محتوای ناقص
+        - Other / موارد دیگر
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description / توضیح
+      description: What you expected and what happened.
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot / تصویر
+      description: Paste an image here if possible. Include the whole Dictionary window.
+
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version / نسخهٔ مک
+      placeholder: macOS 15.2
+
+  - type: input
+    id: dictionary
+    attributes:
+      label: Dictionary version / نسخهٔ Dictionary
+      description: Optional. Dictionary → About Dictionary.
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else / توضیح بیشتر

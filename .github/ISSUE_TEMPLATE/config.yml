@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Website / وب‌سایت
+    url: https://ehsania.github.io/Persian-Glossaries-for-Apple-Dictionary/
+    about: Download, install, and read the latest instructions.
+  - name: Contributing guide / راهنمای مشارکت
+    url: https://github.com/ehsania/Persian-Glossaries-for-Apple-Dictionary/blob/master/CONTRIBUTING.md
+    about: How to edit entries, add words, and validate locally.

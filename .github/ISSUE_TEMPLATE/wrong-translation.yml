@@ -1,0 +1,56 @@
+name: Wrong translation / ترجمهٔ نادرست
+description: Report an incorrect Persian meaning, POS tag, or related phrase.
+title: "[translation] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the correction. Please search existing issues first.
+        One headword per issue is easiest to review.
+
+  - type: input
+    id: headword
+    attributes:
+      label: Headword / سرواژه
+      description: The English entry title exactly as shown in Dictionary.
+      placeholder: life
+    validations:
+      required: true
+
+  - type: textarea
+    id: current
+    attributes:
+      label: Current text / متن فعلی
+      description: What the dictionary shows now.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: correction
+    attributes:
+      label: Suggested correction / اصلاح پیشنهادی
+      description: The corrected Persian meaning, POS tag, or related phrase.
+      render: text
+    validations:
+      required: true
+
+  - type: input
+    id: source
+    attributes:
+      label: Source or reference / منبع
+      description: Optional dictionary, book, or URL that supports the correction.
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else / توضیح بیشتر
+      description: You can paste screenshots here.
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation / تأیید
+      options:
+        - label: I have the right to share this correction, or it is my own translation.
+          required: true
