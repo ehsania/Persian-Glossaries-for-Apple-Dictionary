@@ -14,6 +14,13 @@
       href="https://ehsania.github.io/Persian-Glossaries-for-Apple-Dictionary/"
     />
     <link rel="icon" href="./icon.png" type="image/png" />
+    <link
+      rel="preload"
+      href="./fonts/Vazirmatn-Variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Persian English Dictionary for macOS" />
     <meta
@@ -84,16 +91,24 @@
     </script>
 
     <style>
+      @font-face {
+        font-family: "Vazirmatn";
+        src: url("./fonts/Vazirmatn-Variable.woff2") format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+
       :root {
         color-scheme: light;
-        --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-        --fa: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, "Geeza Pro",
+        --sans: "Vazirmatn", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
           sans-serif;
+        --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+        --fa: "Vazirmatn", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma,
+          "Geeza Pro", sans-serif;
 
         --bg: #f5f5f5;
         --surface: #ffffff;
-        --stage-bg: #fafafa;
         --field: #f0f0f0;
         --text: #111111;
         --muted: #5c5c5c;
@@ -116,7 +131,6 @@
         color-scheme: dark;
         --bg: #0d0d0d;
         --surface: #151515;
-        --stage-bg: #121212;
         --field: #1c1c1c;
         --text: #f2f2f2;
         --muted: #a8a8a8;
@@ -239,189 +253,92 @@
 
       .site-header {
         display: grid;
-        gap: 4px;
-        padding-block: clamp(28px, 5vw, 48px) clamp(24px, 4vw, 36px);
+        justify-items: center;
+        text-align: center;
+        padding-block: clamp(40px, 7vw, 64px) clamp(28px, 5vw, 44px);
       }
 
-      .site-header-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: nowrap;
-        gap: 12px 20px;
-      }
-
-      .identity {
-        display: flex;
-        align-items: baseline;
-        flex-wrap: nowrap;
-        gap: 8px 12px;
-        min-width: 0;
-      }
-
-      .identity h1 {
-        margin: 0;
-        min-width: 0;
-        font-size: clamp(21px, 3.4vw, 27px);
-        line-height: 1.2;
-        font-weight: 680;
-        letter-spacing: -0.025em;
-      }
-
-      .site-title {
+      .app-icon {
         display: block;
-        color: inherit;
-        text-decoration: none;
-        white-space: normal;
-        overflow-wrap: break-word;
+        width: 84px;
+        height: 84px;
+        margin-block-end: 18px;
+        filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.14));
       }
 
-      .site-title:hover {
-        color: var(--accent);
+      html[data-theme="dark"] .app-icon {
+        filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.5));
       }
 
-      html[data-lang="fa"] .identity h1,
-      html[data-lang="fa"] .hero h2,
-      html[data-lang="fa"] .section-head h2,
-      html[data-lang="fa"] .install-card h3 {
+      .site-header h1 {
+        max-width: 26ch;
+        margin: 0;
+        font-size: clamp(28px, 4.6vw, 36px);
+        font-weight: 680;
+        line-height: 1.3;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+      }
+
+      html[data-lang="fa"] .site-header h1 {
+        line-height: 1.5;
         letter-spacing: 0;
       }
 
-      .version {
-        flex: none;
-        color: var(--muted);
-        font-family: var(--mono);
-        font-size: 11px;
-        direction: ltr;
-        unicode-bidi: isolate;
+      .site-header h1 > .lang-fa,
+      .site-header h1 > .lang-en {
+        display: block;
+      }
+
+      .title-en {
+        display: block;
       }
 
       .tagline {
         max-width: 62ch;
-        margin: 0;
+        margin: 14px 0 0;
         color: var(--muted);
         font-size: clamp(15px, 2vw, 17px);
-        line-height: 1.6;
+        line-height: 1.65;
+        text-wrap: pretty;
       }
 
       html[data-lang="fa"] .tagline {
         line-height: 1.8;
       }
 
-      .header-actions {
-        display: flex;
-        align-items: center;
-        gap: 4px;
-        margin-inline-start: auto;
+      .hero {
+        padding-block: 0 clamp(28px, 5vw, 44px);
       }
 
-      .icon-button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 40px;
-        height: 40px;
-        padding: 0;
-        border: 0;
-        border-radius: var(--radius);
-        background: transparent;
-        color: var(--muted);
-        text-decoration: none;
-        cursor: pointer;
+      .demo {
+        max-width: 578px;
+        margin: 0 auto;
       }
 
-      .icon-button:hover {
-        background: color-mix(in srgb, currentColor 7%, transparent);
-        color: var(--text);
+      .demo img,
+      .guide-step img {
+        display: block;
+        width: 100%;
+        height: auto;
       }
 
-      .icon-button svg {
-        width: 18px;
-        height: 18px;
-      }
-
-      .lang-toggle {
-        width: auto;
-        min-width: 40px;
-        padding-inline: 9px;
-        font-family: var(--mono);
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: 0.06em;
-      }
-
-      .theme-cycle {
-        position: relative;
-        overflow: visible;
-        appearance: none;
-        -webkit-appearance: none;
-      }
-
-      .theme-cycle svg {
+      img.shot-dark {
         display: none;
       }
 
-      html[data-theme-preference="system"] .theme-cycle .theme-system,
-      html[data-theme-preference="light"] .theme-cycle .theme-light,
-      html[data-theme-preference="dark"] .theme-cycle .theme-dark {
+      html[data-theme="dark"] img.shot-light {
+        display: none;
+      }
+
+      html[data-theme="dark"] img.shot-dark {
         display: block;
-      }
-
-      .hero {
-        padding-block: clamp(36px, 7vw, 64px) clamp(44px, 8vw, 76px);
-        border-bottom: 1px solid var(--line);
-      }
-
-      .hero-icon {
-        display: block;
-        width: 88px;
-        height: 88px;
-        margin-block-end: 28px;
-        filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.14));
-      }
-
-      html[data-theme="dark"] .hero-icon {
-        filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.5));
-      }
-
-      .eyebrow {
-        margin: 0 0 12px;
-        color: var(--muted);
-        font-family: var(--mono);
-        font-size: 10px;
-        letter-spacing: 0.14em;
-        line-height: 1.5;
-        text-transform: uppercase;
-      }
-
-      .hero h2 {
-        max-width: 18ch;
-        margin: 0;
-        font-size: clamp(32px, 5.8vw, 50px);
-        font-weight: 680;
-        line-height: 1.08;
-        letter-spacing: -0.035em;
-      }
-
-      html[data-lang="fa"] .hero h2 {
-        max-width: 22ch;
-        line-height: 1.32;
-      }
-
-      .lede {
-        max-width: 60ch;
-        margin: 18px 0 0;
-        color: var(--muted);
-        font-size: clamp(15px, 2vw, 17px);
-        line-height: 1.7;
       }
 
       .actions {
         display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 10px;
-        margin-top: 30px;
+        justify-content: center;
+        margin-top: 28px;
       }
 
       .button {
@@ -456,6 +373,13 @@
         height: 16px;
       }
 
+      .actions .button {
+        min-width: min(100%, 300px);
+        min-height: 54px;
+        padding-inline: 22px;
+        font-size: 15px;
+      }
+
       .button--primary {
         border-color: var(--text);
         background: var(--text);
@@ -473,166 +397,99 @@
         font-family: var(--mono);
         font-size: 10px;
         font-weight: 500;
-        opacity: 0.55;
+        opacity: 0.7;
         direction: ltr;
         unicode-bidi: isolate;
       }
 
-      .facts {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-        gap: 18px;
-        margin-top: 38px;
-        padding-top: 20px;
-        border-top: 1px solid var(--line);
-      }
-
-      .fact {
-        display: grid;
-        gap: 3px;
-      }
-
-      .fact-value {
-        font-size: 18px;
-        font-weight: 650;
-        line-height: 1.3;
-      }
-
-      .fact-label {
-        color: var(--muted);
-        font-family: var(--mono);
-        font-size: 10px;
-        letter-spacing: 0.1em;
-        line-height: 1.5;
-        text-transform: uppercase;
-      }
-
-      .section {
-        padding-block: clamp(44px, 7vw, 68px);
-        border-bottom: 1px solid var(--line);
-        scroll-margin-top: 24px;
-      }
-
-      .section-head {
+      .repo-stats {
         display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
         align-items: center;
-        gap: 16px;
-        margin-bottom: 20px;
+        gap: 10px 20px;
+        margin-top: 18px;
+        font-size: 13px;
       }
 
-      .section-head h2 {
-        flex: none;
-        margin: 0;
-        font-size: clamp(24px, 3.2vw, 30px);
-        font-weight: 660;
-        line-height: 1.2;
-        letter-spacing: -0.025em;
-      }
-
-      .rule {
-        flex: 1;
-        height: 1px;
-        background: var(--line);
-      }
-
-      .kicker {
-        flex: none;
-        color: var(--muted);
-        font-family: var(--mono);
-        font-size: 10px;
-        letter-spacing: 0.12em;
-        line-height: 1.5;
-        text-transform: uppercase;
-        white-space: nowrap;
-      }
-
-      .section-lede {
-        max-width: 62ch;
-        margin: -4px 0 24px;
-        color: var(--muted);
-        font-size: 15px;
-        line-height: 1.65;
-      }
-
-      .install-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 20px;
-      }
-
-      .install-card {
-        min-width: 0;
-        padding: 18px;
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        background: var(--surface);
-      }
-
-      .card-head {
-        display: flex;
+      .repo-stat {
+        display: inline-flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-      }
-
-      .install-card h3 {
-        margin: 0;
-        font-size: 15px;
-        font-weight: 650;
-        line-height: 1.4;
-      }
-
-      .tag {
-        flex: none;
-        padding: 3px 7px;
-        border: 1px solid var(--line);
-        border-radius: 999px;
+        gap: 6px;
         color: var(--muted);
+        text-decoration: none;
+      }
+
+      .repo-stat:hover {
+        color: var(--text);
+      }
+
+      .repo-stat svg {
+        flex: none;
+        width: 15px;
+        height: 15px;
+      }
+
+      .repo-count {
+        color: var(--text);
         font-family: var(--mono);
-        font-size: 9px;
+        font-size: 12px;
+      }
+
+      .install {
+        padding-block: clamp(8px, 2vw, 16px) clamp(40px, 7vw, 64px);
+      }
+
+      .brew-title {
+        margin: 0 0 12px;
+        color: var(--muted);
+        font-size: 14px;
         font-weight: 600;
-        letter-spacing: 0.06em;
-        line-height: 1.4;
-        text-transform: uppercase;
+        line-height: 1.5;
+        text-align: center;
       }
 
-      .code-block {
-        min-width: 0;
-        margin-top: 14px;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: var(--code-bg);
-        overflow: hidden;
-      }
-
-      .code-head {
+      .brew {
         display: flex;
         align-items: center;
-        justify-content: space-between;
         gap: 10px;
-        padding: 7px 10px 7px 12px;
-        border-bottom: 1px solid var(--line);
-        color: var(--muted);
-        font-family: var(--mono);
-        font-size: 11px;
-        line-height: 1.3;
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 9px 12px 9px 16px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+        direction: ltr;
       }
 
-      .code-file {
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
+      .brew pre {
+        flex: 1;
+        min-width: 0;
+        margin: 0;
+        overflow-x: auto;
+        color: var(--code-text);
+        font-family: var(--mono);
+        font-size: 12.5px;
+        line-height: 1.7;
+        text-align: left;
+        tab-size: 2;
+      }
+
+      .brew code {
+        font: inherit;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
       }
 
       .copy-button {
         flex: none;
-        padding: 3px 7px;
+        padding: 5px 10px;
         border: 1px solid var(--line);
-        border-radius: 4px;
+        border-radius: 6px;
         background: transparent;
         color: var(--muted);
         font-family: var(--sans);
-        font-size: 11px;
+        font-size: 12px;
         font-weight: 600;
         line-height: 1.2;
         cursor: pointer;
@@ -655,52 +512,11 @@
         display: inline;
       }
 
-      .code-body {
-        margin: 0;
-        padding: 13px 15px;
-        overflow-x: auto;
-        color: var(--code-text);
-        direction: ltr;
-        font-family: var(--mono);
-        font-size: 12.5px;
-        line-height: 1.65;
-        text-align: left;
-        tab-size: 2;
-      }
-
-      .code-body code {
-        font: inherit;
-        white-space: pre-wrap;
-        overflow-wrap: anywhere;
-      }
-
-      .steps {
-        display: grid;
-        gap: 10px;
-        margin: 16px 0 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .steps li {
-        display: grid;
-        grid-template-columns: 22px minmax(0, 1fr);
-        gap: 9px;
-        align-items: start;
-        color: var(--muted);
-        font-size: 14px;
-        line-height: 1.55;
-      }
-
-      html[data-lang="fa"] .steps li {
-        line-height: 1.75;
-      }
-
       .step-num {
-        display: grid;
+        display: inline-grid;
         place-items: center;
-        width: 22px;
-        height: 22px;
+        width: 20px;
+        height: 20px;
         border: 1px solid var(--line);
         border-radius: 50%;
         color: var(--faint);
@@ -709,49 +525,78 @@
         line-height: 1;
       }
 
-      .steps strong {
-        color: var(--text);
-        font-weight: 650;
-      }
-
-      .link-row {
+      .guide-title {
         display: flex;
-        flex-wrap: wrap;
-        gap: 10px 18px;
-        margin-top: 18px;
-        font-size: 14px;
-        font-weight: 600;
+        align-items: center;
+        gap: 16px;
+        margin: clamp(32px, 5vw, 48px) 0 0;
+        font-size: clamp(17px, 2.4vw, 20px);
+        font-weight: 650;
+        line-height: 1.4;
+        text-align: center;
+        white-space: nowrap;
       }
 
-      .link-row a {
-        text-decoration: none;
-        border-bottom: 1px solid var(--line-strong);
-        padding-bottom: 1px;
+      html[data-lang="fa"] .guide-title {
+        letter-spacing: 0;
       }
 
-      .link-row a:hover {
-        border-color: var(--text);
+      .guide-title::before,
+      .guide-title::after {
+        content: "";
+        flex: 1;
+        border-top: 1px dashed var(--line);
       }
 
-      .credits p {
-        max-width: 66ch;
+      .guide {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 8px;
+        margin-top: 20px;
+        direction: ltr;
+      }
+
+      .guide-step {
+        flex: 0 1 336px;
         margin: 0;
-        color: var(--muted);
-        font-size: 14px;
-        line-height: 1.7;
       }
 
-      .credits p + p {
+      .guide-step figcaption {
         margin-top: 10px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.65;
+        text-align: center;
+        direction: rtl;
+      }
+
+      html[data-lang="en"] .guide-step figcaption {
+        direction: ltr;
+      }
+
+      .guide-step figcaption .step-num {
+        margin-inline-end: 6px;
+        vertical-align: -4px;
+      }
+
+      .install-note {
+        max-width: 60ch;
+        margin: 18px auto 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+        text-align: center;
       }
 
       .site-footer {
         display: flex;
-        align-items: baseline;
-        justify-content: space-between;
         flex-wrap: wrap;
-        gap: 10px 20px;
-        padding-block: 28px 40px;
+        justify-content: center;
+        align-items: center;
+        gap: 12px 22px;
+        padding-block: 26px 40px;
+        border-top: 1px solid var(--line);
         color: var(--muted);
         font-size: 13px;
       }
@@ -759,6 +604,7 @@
       .site-footer nav {
         display: flex;
         flex-wrap: wrap;
+        justify-content: center;
         gap: 10px 16px;
       }
 
@@ -772,42 +618,105 @@
         text-decoration: underline;
       }
 
-      @media (max-width: 560px) {
-        .version {
+      .footer-tools {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+      }
+
+      .version {
+        font-family: var(--mono);
+        font-size: 11px;
+        direction: ltr;
+        unicode-bidi: isolate;
+      }
+
+      .icon-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border: 0;
+        border-radius: var(--radius);
+        background: transparent;
+        color: var(--muted);
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .icon-button:hover {
+        background: color-mix(in srgb, currentColor 7%, transparent);
+        color: var(--text);
+      }
+
+      .icon-button svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .lang-toggle {
+        width: 40px;
+        gap: 1px;
+        padding: 0;
+        font-family: var(--mono);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+      }
+
+      .lang-toggle svg {
+        width: 8px;
+        height: 8px;
+      }
+
+      .theme-cycle {
+        position: relative;
+        overflow: visible;
+        appearance: none;
+        -webkit-appearance: none;
+      }
+
+      .theme-cycle svg {
+        display: none;
+      }
+
+      html[data-theme-preference="system"] .theme-cycle .theme-system,
+      html[data-theme-preference="light"] .theme-cycle .theme-light,
+      html[data-theme-preference="dark"] .theme-cycle .theme-dark {
+        display: block;
+      }
+
+      @media (max-width: 720px) {
+        .install {
           display: none;
         }
+      }
 
-        .identity h1 {
-          font-size: 20px;
-        }
-
-        .hero-icon {
+      @media (max-width: 560px) {
+        .app-icon {
           width: 72px;
           height: 72px;
-          margin-block-end: 22px;
+          margin-block-end: 14px;
         }
 
-        .section-head {
-          gap: 12px;
+        .site-header h1 {
+          font-size: 27px;
         }
 
-        .kicker {
-          font-size: 9px;
+        .site-footer {
+          gap: 10px 16px;
         }
       }
 
       @media (max-width: 420px) {
-        .actions {
-          align-items: stretch;
+        .site-header h1 {
+          font-size: 25px;
         }
 
-        .button {
+        .actions .button {
           width: 100%;
-        }
-
-        .facts {
-          grid-template-columns: 1fr;
-          gap: 14px;
         }
       }
 
@@ -831,90 +740,53 @@
 
     <div class="page">
       <header class="site-header">
-        <div class="site-header-top">
-          <div class="identity">
-            <h1>
-              <span class="site-title lang-fa">فرهنگ انگلیسی–فارسی</span>
-              <span class="site-title lang-en">Persian English Dictionary</span>
-            </h1>
-            <span class="version">v1.0.0</span>
-          </div>
-
-          <div class="header-actions">
-            <button
-              class="icon-button lang-toggle"
-              type="button"
-              data-lang-toggle
-              aria-label="تغییر زبان / Switch language"
-              title="تغییر زبان / Switch language"
-            >
-              <span class="lang-fa">EN</span>
-              <span class="lang-en">فا</span>
-            </button>
-            <a
-              class="icon-button"
-              href="https://github.com/ehsania/Persian-Glossaries-for-Apple-Dictionary"
-              aria-label="GitHub"
-              title="GitHub"
-            >
-              <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
-                <path
-                  d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"
-                />
-              </svg>
-            </a>
-            <button
-              class="icon-button theme-cycle"
-              type="button"
-              data-theme-cycle
-              aria-label="Theme: system"
-              title="Theme: system"
-            >
-              <svg class="theme-system" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
-                <circle cx="9" cy="9" r="6.5" />
-                <path d="M9 2.5a6.5 6.5 0 0 1 0 13z" fill="currentColor" stroke="none" />
-              </svg>
-              <svg class="theme-light" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
-                <circle cx="9" cy="9" r="3.25" />
-                <path d="M9 1.5v2M9 14.5v2M1.5 9h2M14.5 9h2M3.7 3.7l1.4 1.4M12.9 12.9l1.4 1.4M14.3 3.7l-1.4 1.4M5.1 12.9l-1.4 1.4" />
-              </svg>
-              <svg class="theme-dark" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M14.7 10.9A6.2 6.2 0 0 1 7.1 3.3 6.5 6.5 0 1 0 14.7 10.9z" />
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <p class="tagline">
+        <img class="app-icon" src="./icon.png" width="84" height="84" alt="" />
+        <h1>
           <span class="lang-fa">
-            واژه‌نامه‌ای آفلاین برای <span dir="ltr">Dictionary</span> و
-            <span dir="ltr">Look Up</span>، با حدود ۱۵۶٬۰۰۰ سرواژهٔ انگلیسی و معنی فارسی.
+            فرهنگ انگلیسی–فارسی برای
+            <span class="title-en" dir="ltr" lang="en">macOS Dictionary</span>
           </span>
           <span class="lang-en">
-            An offline glossary for Dictionary and Look Up, with about 156,000 English headwords
-            and Persian meanings.
+            Persian English Dictionary
+            <span class="title-en" dir="ltr">for macOS</span>
+          </span>
+        </h1>
+        <p class="tagline">
+          <span class="lang-fa">
+            واژه‌نامه‌ای آفلاین با حدود ۱۵۶ هزار سرواژهٔ انگلیسی، معانی فارسی، نقش‌های دستوری و
+            عبارت‌های مرتبط.
+          </span>
+          <span class="lang-en">
+            An offline glossary with about 156,000 English headwords, Persian meanings,
+            part-of-speech tags, and related phrases.
           </span>
         </p>
       </header>
 
       <main id="main">
-        <section class="hero" aria-labelledby="hero-title">
-          <img class="hero-icon" src="./icon.png" width="88" height="88" alt="" />
-          <p class="eyebrow">macOS · Dictionary.app</p>
-          <h2 id="hero-title">
-            <span class="lang-fa">معنی، بدون ترک برنامه.</span>
-            <span class="lang-en">Meaning, without leaving the app.</span>
-          </h2>
-          <p class="lede">
-            <span class="lang-fa">
-              سرواژه‌های انگلیسی، معنی‌های فارسی، نقش دستوری و عبارت‌های مرتبط — همه داخل
-              دیکشنری خود مک، آفلاین و سریع.
-            </span>
-            <span class="lang-en">
-              English headwords, Persian meanings, part-of-speech tags, and related phrases — all
-              inside the Mac dictionary you already use. Offline and fast.
-            </span>
-          </p>
+        <div class="hero">
+          <figure class="demo">
+            <img
+              class="shot-light"
+              src="./images/hero-light.png"
+              width="2312"
+              height="928"
+              alt="نمایش Look Up روی یک متن انگلیسی؛ واژهٔ status quo برجسته شده و معنی فارسی آن در پنجرهٔ فرهنگ‌نامه دیده می‌شود."
+              data-alt-fa="نمایش Look Up روی یک متن انگلیسی؛ واژهٔ status quo برجسته شده و معنی فارسی آن در پنجرهٔ فرهنگ‌نامه دیده می‌شود."
+              data-alt-en="Look Up over an English paragraph: status quo is highlighted and its Persian meaning appears in the dictionary popover."
+              decoding="async"
+            />
+            <img
+              class="shot-dark"
+              src="./images/hero-dark.png"
+              width="2312"
+              height="928"
+              alt="نمایش Look Up روی یک متن انگلیسی؛ واژهٔ status quo برجسته شده و معنی فارسی آن در پنجرهٔ فرهنگ‌نامه دیده می‌شود."
+              data-alt-fa="نمایش Look Up روی یک متن انگلیسی؛ واژهٔ status quo برجسته شده و معنی فارسی آن در پنجرهٔ فرهنگ‌نامه دیده می‌شود."
+              data-alt-en="Look Up over an English paragraph: status quo is highlighted and its Persian meaning appears in the dictionary popover."
+              decoding="async"
+            />
+          </figure>
 
           <div class="actions">
             <a
@@ -928,199 +800,203 @@
               <span class="lang-en">Download for macOS</span>
               <span class="button-meta">.dmg</span>
             </a>
-            <a class="button" href="#install">
-              <span class="lang-fa">راهنمای نصب</span>
-              <span class="lang-en">Install guide</span>
-            </a>
           </div>
 
-          <div class="facts">
-            <div class="fact">
-              <span class="fact-value lang-fa">۱۵۶٬۰۰۰</span>
-              <span class="fact-value lang-en">156k</span>
-              <span class="fact-label lang-fa">سرواژه</span>
-              <span class="fact-label lang-en">entries</span>
-            </div>
-            <div class="fact">
-              <span class="fact-value lang-fa">آفلاین</span>
-              <span class="fact-value lang-en">Offline</span>
-              <span class="fact-label lang-fa">بدون اینترنت</span>
-              <span class="fact-label lang-en">no network needed</span>
-            </div>
-            <div class="fact">
-              <span class="fact-value lang-fa">راست‌به‌چپ</span>
-              <span class="fact-value lang-en">RTL</span>
-              <span class="fact-label lang-fa">چیدمان فارسی</span>
-              <span class="fact-label lang-en">Persian layout</span>
-            </div>
-          </div>
-        </section>
-
-        <section class="section" id="install" aria-labelledby="install-title">
-          <div class="section-head">
-            <h2 id="install-title"><span class="lang-fa">نصب</span><span class="lang-en">Install</span></h2>
-            <span class="rule"></span>
-            <span class="kicker lang-fa">۰۱ — نصب</span>
-            <span class="kicker lang-en">01 — Install</span>
-          </div>
-          <p class="section-lede">
-            <span class="lang-fa">با Homebrew، یا دستی از فایل DMG.</span>
-            <span class="lang-en">With Homebrew, or by hand from the DMG.</span>
-          </p>
-
-          <div class="install-grid">
-            <div class="install-card">
-              <div class="card-head">
-                <h3>Homebrew</h3>
-                <span class="tag lang-fa">پیشنهادی</span>
-                <span class="tag lang-en">recommended</span>
-              </div>
-              <div class="code-block">
-                <div class="code-head">
-                  <span class="code-file">Terminal</span>
-                  <button
-                    class="copy-button"
-                    type="button"
-                    data-copy="brew-code"
-                    aria-live="polite"
-                  >
-                    <span class="copy-default">
-                      <span class="lang-fa">کپی</span>
-                      <span class="lang-en">Copy</span>
-                    </span>
-                    <span class="copy-done">
-                      <span class="lang-fa">کپی شد</span>
-                      <span class="lang-en">Copied</span>
-                    </span>
-                  </button>
-                </div>
-                <pre class="code-body" id="brew-code"><code>brew install --cask ehsania/glossaries/persian-english-glossary</code></pre>
-              </div>
-            </div>
-
-            <div class="install-card">
-              <h3><span class="lang-fa">نصب دستی</span><span class="lang-en">Manual</span></h3>
-
-              <ol class="steps lang-fa">
-                <li><span class="step-num">۱</span><span>فایل DMG را دانلود و باز کنید.</span></li>
-                <li>
-                  <span class="step-num">۲</span>
-                  <span>در <span dir="ltr">Dictionary</span> از مسیر <span dir="ltr">File → Open Dictionaries Folder</span> استفاده کنید.</span>
-                </li>
-                <li><span class="step-num">۳</span><span>واژه‌نامه را به پوشهٔ بازشده بکشید.</span></li>
-                <li>
-                  <span class="step-num">۴</span>
-                  <span>در <span dir="ltr">Dictionary → Settings</span> گزینهٔ «Persian English Dictionary» را فعال کنید.</span>
-                </li>
-                <li>
-                  <span class="step-num">۵</span>
-                  <span>اگر <span dir="ltr">Look Up</span> نسخهٔ قدیمی را نشان می‌دهد، <span dir="ltr">Dictionary</span> و برنامهٔ میزبان را ببندید و دوباره باز کنید.</span>
-                </li>
-              </ol>
-
-              <ol class="steps lang-en">
-                <li><span class="step-num">1</span><span>Download and open the DMG.</span></li>
-                <li>
-                  <span class="step-num">2</span>
-                  <span>In Dictionary, choose <span dir="ltr">File → Open Dictionaries Folder</span>.</span>
-                </li>
-                <li><span class="step-num">3</span><span>Drag the dictionary into the opened folder.</span></li>
-                <li>
-                  <span class="step-num">4</span>
-                  <span>In <span dir="ltr">Dictionary → Settings</span>, enable “Persian English Dictionary”.</span>
-                </li>
-                <li>
-                  <span class="step-num">5</span>
-                  <span>If Look Up shows an old build, quit Dictionary and the host app, then reopen them.</span>
-                </li>
-              </ol>
-            </div>
-          </div>
-        </section>
-
-        <section class="section" id="contribute" aria-labelledby="contribute-title">
-          <div class="section-head">
-            <h2 id="contribute-title">
-              <span class="lang-fa">مشارکت</span><span class="lang-en">Contribute</span>
-            </h2>
-            <span class="rule"></span>
-            <span class="kicker lang-fa">۰۲ — مشارکت</span>
-            <span class="kicker lang-en">02 — Contribute</span>
-          </div>
-          <p class="credits">
-            <span class="lang-fa">
-              اصلاح معنی‌ها، افزودن واژه و گزارش اشکال قالب‌بندی خوش‌آمد است. داده‌ها در فایل‌های
-              تقسیم‌شدهٔ XML نگهداری می‌شوند و با اسکریپت‌های پروژه اعتبارسنجی می‌شوند.
-            </span>
-            <span class="lang-en">
-              Corrections, new words, and formatting reports are welcome. The data lives in split
-              XML files and is checked by the project’s validation scripts.
-            </span>
-          </p>
-          <div class="link-row">
-            <a href="https://github.com/ehsania/Persian-Glossaries-for-Apple-Dictionary/blob/master/CONTRIBUTING.md">
-              <span class="lang-fa">راهنمای مشارکت</span><span class="lang-en">Contributing</span>
-            </a>
-            <a href="https://github.com/ehsania/Persian-Glossaries-for-Apple-Dictionary/issues">
-              <span class="lang-fa">گزارش اشکال</span><span class="lang-en">Report an issue</span>
-            </a>
-            <a href="https://github.com/ehsania/Persian-Glossaries-for-Apple-Dictionary">
-              <span class="lang-fa">مخزن پروژه</span><span class="lang-en">Repository</span>
-            </a>
-          </div>
-        </section>
-
-        <section class="section" id="credits" aria-labelledby="credits-title">
-          <div class="section-head">
-            <h2 id="credits-title">
-              <span class="lang-fa">اعتبارها</span><span class="lang-en">Credits</span>
-            </h2>
-            <span class="rule"></span>
-            <span class="kicker lang-fa">۰۳ — اعتبارها</span>
-            <span class="kicker lang-en">03 — Credits</span>
-          </div>
-          <div class="credits">
-            <p>
+          <div class="repo-stats" data-repo-stats hidden>
+            <a
+              class="repo-stat"
+              href="https://github.com/ehsania/Persian-Glossaries-for-Apple-Dictionary/stargazers"
+            >
+              <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+                <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z" />
+              </svg>
               <span class="lang-fa">
-                محتوای واژه‌نامه متعلق به نویسندگان اصلی واژه‌نامه‌ها است. این پروژه فقط ابزارها،
-                CSS، پاک‌سازی و ساختار را مالک است.
+                <span class="repo-count" data-count="stars" data-locale="fa">۰</span> ستاره
               </span>
               <span class="lang-en">
-                The dictionary content belongs to the original glossary authors. This project
-                claims ownership only of the tooling, CSS, cleanup, and structure.
+                <span class="repo-count" data-count="stars" data-locale="en">0</span> stars
               </span>
-            </p>
-            <p>
-              <span class="lang-fa">ابزارها و مستندات: MIT، © ۲۰۲۶ علی احسان‌فر.</span>
-              <span class="lang-en">Tooling and documentation: MIT, © 2026 Ali Ehsanfar.</span>
-            </p>
+            </a>
+            <a
+              class="repo-stat"
+              href="https://github.com/ehsania/Persian-Glossaries-for-Apple-Dictionary/forks"
+            >
+              <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+                <path d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z" />
+              </svg>
+              <span class="lang-fa">
+                <span class="repo-count" data-count="forks" data-locale="fa">۰</span> فورک
+              </span>
+              <span class="lang-en">
+                <span class="repo-count" data-count="forks" data-locale="en">0</span> forks
+              </span>
+            </a>
           </div>
-          <div class="link-row">
-            <a href="https://github.com/ehsania/Persian-Glossaries-for-Apple-Dictionary/blob/master/CREDITS.md">
-              <span class="lang-fa">اعتبارها</span><span class="lang-en">CREDITS.md</span>
-            </a>
-            <a href="https://github.com/ehsania/Persian-Glossaries-for-Apple-Dictionary/blob/master/LICENSE">
-              <span class="lang-fa">مجوز</span><span class="lang-en">License</span>
-            </a>
-            <a href="https://github.com/ehsania/Persian-Glossaries-for-Apple-Dictionary/blob/master/LICENSE-upstream">
-              <span class="lang-fa">مجوز بالادست</span><span class="lang-en">Upstream license</span>
-            </a>
+        </div>
+
+        <div class="install" id="install">
+          <h2 class="brew-title">
+            <span class="lang-fa"
+              >نصب از طریق <span dir="ltr" lang="en">Homebrew</span></span
+            >
+            <span class="lang-en">Install with Homebrew</span>
+          </h2>
+          <div class="brew">
+            <pre class="brew-code" id="brew-code"><code>brew install --cask ehsania/glossaries/persian-english-glossary</code></pre>
+            <button class="copy-button" type="button" data-copy="brew-code" aria-live="polite">
+              <span class="copy-default">
+                <span class="lang-fa">کپی</span>
+                <span class="lang-en">Copy</span>
+              </span>
+              <span class="copy-done">
+                <span class="lang-fa">کپی شد</span>
+                <span class="lang-en">Copied</span>
+              </span>
+            </button>
           </div>
-        </section>
+
+          <h2 class="guide-title" id="guide-title">
+            <span class="lang-fa">برای فعال کردن دیکشنری</span>
+            <span class="lang-en">Enable the dictionary</span>
+          </h2>
+
+          <div class="guide" dir="ltr">
+            <figure class="guide-step">
+              <img
+                class="shot-light"
+                src="./images/guide-light-1.png"
+                width="1344"
+                height="472"
+                alt="منوی Dictionary در مک با گزینهٔ Settings… انتخاب‌شده."
+                data-alt-fa="منوی Dictionary در مک با گزینهٔ Settings… انتخاب‌شده."
+                data-alt-en="The Dictionary menu on macOS with Settings… selected."
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="shot-dark"
+                src="./images/guide-dark-1.png"
+                width="1344"
+                height="472"
+                alt="منوی Dictionary در مک با گزینهٔ Settings… انتخاب‌شده."
+                data-alt-fa="منوی Dictionary در مک با گزینهٔ Settings… انتخاب‌شده."
+                data-alt-en="The Dictionary menu on macOS with Settings… selected."
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                <span class="lang-fa">
+                  <span class="step-num" aria-hidden="true">۱</span>
+                  از منوی <span dir="ltr" lang="en">Dictionary</span> گزینهٔ
+                  <span dir="ltr" lang="en">Settings…</span> را باز کنید.
+                </span>
+                <span class="lang-en">
+                  <span class="step-num" aria-hidden="true">1</span>
+                  Open Settings… from the Dictionary menu.
+                </span>
+              </figcaption>
+            </figure>
+
+            <figure class="guide-step">
+              <img
+                class="shot-light"
+                src="./images/guide-light-2.png"
+                width="1344"
+                height="472"
+                alt="پنجرهٔ تنظیمات Dictionary؛ گزینهٔ Persian English Dictionary تیک خورده و فلش قرمز به آن اشاره می‌کند."
+                data-alt-fa="پنجرهٔ تنظیمات Dictionary؛ گزینهٔ Persian English Dictionary تیک خورده و فلش قرمز به آن اشاره می‌کند."
+                data-alt-en="Dictionary settings with Persian English Dictionary enabled; a red arrow points to the row."
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="shot-dark"
+                src="./images/guide-dark-2.png"
+                width="1344"
+                height="472"
+                alt="پنجرهٔ تنظیمات Dictionary؛ گزینهٔ Persian English Dictionary تیک خورده و فلش قرمز به آن اشاره می‌کند."
+                data-alt-fa="پنجرهٔ تنظیمات Dictionary؛ گزینهٔ Persian English Dictionary تیک خورده و فلش قرمز به آن اشاره می‌کند."
+                data-alt-en="Dictionary settings with Persian English Dictionary enabled; a red arrow points to the row."
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                <span class="lang-fa">
+                  <span class="step-num" aria-hidden="true">۲</span>
+                  در فهرست، <span dir="ltr" lang="en">Persian English Dictionary</span> را فعال کنید.
+                </span>
+                <span class="lang-en">
+                  <span class="step-num" aria-hidden="true">2</span>
+                  Enable Persian English Dictionary in the list.
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <p class="install-note">
+            <span class="lang-fa">
+              اگر <span dir="ltr" lang="en">Look Up</span> نسخهٔ قدیمی را نشان می‌دهد،
+              <span dir="ltr" lang="en">Dictionary</span> و برنامهٔ میزبان را ببندید و دوباره باز
+              کنید.
+            </span>
+            <span class="lang-en">
+              If Look Up shows an old build, quit Dictionary and the host app, then reopen them.
+            </span>
+          </p>
+        </div>
       </main>
 
       <footer class="site-footer">
-        <span>v1.0.0 · MIT</span>
+        <div class="footer-tools">
+          <a
+            class="icon-button"
+            href="https://github.com/ehsania/Persian-Glossaries-for-Apple-Dictionary"
+            aria-label="GitHub"
+            title="GitHub"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+            </svg>
+          </a>
+          <button
+            class="icon-button lang-toggle"
+            type="button"
+            data-lang-toggle
+            aria-label="Switch to English"
+            title="Switch to English"
+          >
+            <span class="lang-fa">EN</span>
+            <span class="lang-en">فا</span>
+            <svg viewBox="0 0 10 6" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 1l4 4 4-4" />
+            </svg>
+          </button>
+          <button
+            class="icon-button theme-cycle"
+            type="button"
+            data-theme-cycle
+            aria-label="پوسته: سیستم"
+            title="پوسته: سیستم"
+          >
+            <svg class="theme-system" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="9" cy="9" r="6.5" />
+              <path d="M9 2.5a6.5 6.5 0 0 1 0 13z" fill="currentColor" stroke="none" />
+            </svg>
+            <svg class="theme-light" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="9" cy="9" r="3.25" />
+              <path d="M9 1.5v2M9 14.5v2M1.5 9h2M14.5 9h2M3.7 3.7l1.4 1.4M12.9 12.9l1.4 1.4M14.3 3.7l-1.4 1.4M5.1 12.9l-1.4 1.4" />
+            </svg>
+            <svg class="theme-dark" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M14.7 10.9A6.2 6.2 0 0 1 7.1 3.3 6.5 6.5 0 1 0 14.7 10.9z" />
+            </svg>
+          </button>
+        </div>
         <nav aria-label="Footer links">
-          <a href="https://github.com/ehsania/Persian-Glossaries-for-Apple-Dictionary">GitHub</a>
-          <a href="https://github.com/ehsania/Persian-Glossaries-for-Apple-Dictionary/blob/master/CREDITS.md">
-            <span class="lang-fa">اعتبارها</span><span class="lang-en">Credits</span>
-          </a>
-          <a href="https://github.com/ehsania/Persian-Glossaries-for-Apple-Dictionary/blob/master/LICENSE">
-            <span class="lang-fa">مجوز</span><span class="lang-en">License</span>
-          </a>
+          <a href="https://github.com/ehsania/Persian-Glossaries-for-Apple-Dictionary/blob/master/CREDITS.md">Credits</a>
+          <a href="https://github.com/ehsania/Persian-Glossaries-for-Apple-Dictionary/blob/master/LICENSE">License</a>
           <a href="https://a1ign.top" rel="me">Ali Ehsanfar</a>
         </nav>
+        <span class="version">v1.0.0 · MIT</span>
       </footer>
     </div>
 
@@ -1132,6 +1008,66 @@
         var media = window.matchMedia("(prefers-color-scheme: dark)");
         var themeButton = document.querySelector("[data-theme-cycle]");
         var langButton = document.querySelector("[data-lang-toggle]");
+        var statsRoot = document.querySelector("[data-repo-stats]");
+        var statsCacheKey = "persian-dictionary-repo-stats";
+        var statsMaxAge = 6 * 60 * 60 * 1000;
+        var statsUrl =
+          "https://api.github.com/repos/ehsania/Persian-Glossaries-for-Apple-Dictionary";
+
+        function formatCount(value, locale) {
+          try {
+            return new Intl.NumberFormat(locale).format(value);
+          } catch (error) {
+            return String(value);
+          }
+        }
+
+        function renderRepoStats(stats) {
+          if (!statsRoot || !stats) return;
+          if (typeof stats.stars !== "number" || typeof stats.forks !== "number") return;
+          statsRoot.querySelectorAll("[data-count]").forEach(function (node) {
+            var count = node.getAttribute("data-count") === "stars" ? stats.stars : stats.forks;
+            var locale = node.getAttribute("data-locale") === "fa" ? "fa-IR" : "en-US";
+            node.textContent = formatCount(count, locale);
+          });
+          statsRoot.hidden = false;
+        }
+
+        var cachedStats = null;
+        try {
+          cachedStats = JSON.parse(localStorage.getItem(statsCacheKey) || "null");
+        } catch (error) {}
+        if (
+          !cachedStats ||
+          typeof cachedStats.stars !== "number" ||
+          typeof cachedStats.forks !== "number"
+        ) {
+          cachedStats = null;
+        }
+        if (cachedStats) renderRepoStats(cachedStats);
+
+        if (
+          window.fetch &&
+          (!cachedStats || Date.now() - (cachedStats.savedAt || 0) > statsMaxAge)
+        ) {
+          fetch(statsUrl, { headers: { Accept: "application/vnd.github+json" } })
+            .then(function (response) {
+              if (!response.ok) throw new Error("HTTP " + response.status);
+              return response.json();
+            })
+            .then(function (data) {
+              var stats = {
+                stars: data.stargazers_count,
+                forks: data.forks_count,
+                savedAt: Date.now()
+              };
+              renderRepoStats(stats);
+              try {
+                localStorage.setItem(statsCacheKey, JSON.stringify(stats));
+              } catch (error) {}
+            })
+            .catch(function () {});
+        }
 
         function applyTheme(preference) {
           var theme = preference === "system" ? (media.matches ? "dark" : "light") : preference;
@@ -1140,8 +1076,11 @@
           var meta = document.querySelector('meta[name="theme-color"]');
           if (meta) meta.setAttribute("content", theme === "dark" ? "#0d0d0d" : "#f5f5f5");
           if (themeButton) {
-            var label =
-              (root.dataset.lang === "fa" ? "پوسته: " : "Theme: ") + preference;
+            var isFa = root.dataset.lang === "fa";
+            var names = isFa
+              ? { system: "سیستم", light: "روشن", dark: "تاریک" }
+              : { system: "System", light: "Light", dark: "Dark" };
+            var label = (isFa ? "پوسته: " : "Theme: ") + (names[preference] || preference);
             themeButton.setAttribute("aria-label", label);
             themeButton.setAttribute("title", label);
           }
@@ -1164,6 +1103,10 @@
                 : "An offline Persian–English glossary for Dictionary and Look Up on macOS, with about 156,000 English headwords and Persian meanings."
             );
           }
+          document.querySelectorAll("[data-alt-fa]").forEach(function (image) {
+            var alt = image.getAttribute("data-alt-" + lang);
+            if (alt) image.setAttribute("alt", alt);
+          });
           if (langButton) {
             langButton.setAttribute(
               "aria-label",

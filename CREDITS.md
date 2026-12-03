@@ -31,6 +31,11 @@ content.
 
 ## Fonts and assets
 
-No fonts are bundled. The dictionary uses macOS system fonts
-(`-apple-system`/`system-ui` and `ui-serif`/New York). The project website uses
-system fonts and no external scripts.
+The dictionary bundles no fonts. It uses macOS system fonts
+(`-apple-system`/`system-ui` and `ui-serif`/New York).
+
+The project website self-hosts [Vazirmatn](https://github.com/rastikerdar/vazirmatn)
+for Persian and Latin text. Vazirmatn is Copyright © 2015 The Vazirmatn Project
+Authors and is licensed under the SIL Open Font License 1.1; the license text is
+in [docs/fonts/OFL.txt](docs/fonts/OFL.txt). The website otherwise has no
+external scripts or font requests.
