@@ -7,8 +7,7 @@ dictionary content belongs to the original authors.
 
 [فارسی](#fa) · [Install](#install) · [Contribute](CONTRIBUTING.md) · [Credits](CREDITS.md)
 
-> **Screenshots:** TODO(maintainer) — add `docs/screenshots/dictionary.png` and
-> `docs/screenshots/lookup.png`.
+![Screenshot](docs/images/hero-dark.png)
 
 ## What it is
 
@@ -99,9 +98,7 @@ templates.
 [English ↑](#persian-english-dictionary-for-macos) · [نصب](#نصب) ·
 [مشارکت](CONTRIBUTING.md) · [اعتبارها](CREDITS.md)
 
-> **تصاویر:** TODO(maintainer) — تصاویر را در
-> `docs/screenshots/dictionary.png` و `docs/screenshots/lookup.png` اضافه کنید.
-
+![Screenshot](docs/images/hero-dark.png)
 ## این چیست؟
 
 - بستهٔ بومی `.dictionary` برای مک؛ آفلاین در Dictionary و Look Up کار می‌کند.
