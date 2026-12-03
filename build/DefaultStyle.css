@@ -1,0 +1,94 @@
+@charset "UTF-8";
+@namespace d url(http://www.apple.com/DTDs/DictionaryService-1.0.rng);
+
+/* ---------- Base ---------- */
+body {
+    font-family: -apple-system, system-ui;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ---------- Headword ---------- */
+h1 {
+    font-family: ui-serif, "New York", serif;
+    font-size: 1.4em;
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0 0 0.25em;
+}
+
+/* ---------- Persian meanings ---------- */
+.fa {
+    font-family: -apple-system, system-ui;
+    font-size: 1.05em;
+    line-height: 1.8;
+    margin: 0.4em 0;
+}
+
+.sense {
+    margin: 0.2em 0;
+}
+
+/* subject label, e.g. "law - jurisprudence" */
+.field {
+    font-size: 0.8em;
+    font-weight: 600;
+    opacity: 0.6;
+    margin-inline-end: 0.4em;
+}
+
+/* ---------- Related phrases ---------- */
+.related {
+    margin-top: 1.2em;
+    /* To hide the list everywhere, uncomment: */
+    /* display: none; */
+}
+
+.related h2 {
+    font-size: 0.8em;
+    font-weight: 600;
+    opacity: 0.6;
+    margin: 0 0 0.4em;
+}
+
+.related ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 2;
+    column-gap: 1.5em;
+}
+
+.related li {
+    padding: 0.15em 0;
+    break-inside: avoid;
+}
+
+/* ---------- Narrow views (Look Up popover) ---------- */
+@media (max-width: 480px) {
+    body {
+        font-size: 14px;
+    }
+    h1 {
+        font-size: 1.4em;
+    }
+    .related ul {
+        columns: 1;
+    }
+    /* Hide the phrase list in narrow views: */
+    /* .related { display: none; } */
+}
+
+.en {
+    unicode-bidi: isolate;
+}
+.pos {
+    unicode-bidi: isolate;
+    font-size: 0.8em;
+    font-weight: 600;
+    opacity: 0.6;
+}

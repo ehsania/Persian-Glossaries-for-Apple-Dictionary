@@ -1,0 +1,28 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate split data
+        run: python3 scripts/validate.py
+
+      - name: Assemble dictionary XML
+        run: python3 scripts/assemble.py --out build/Persian-English-Dictionary.xml
+
+      - name: Validate assembled XML
+        run: python3 scripts/validate.py --file build/Persian-English-Dictionary.xml --skip-manifest

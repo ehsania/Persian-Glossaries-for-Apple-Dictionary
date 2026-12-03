@@ -1,0 +1,69 @@
+name: Missing word / واژهٔ جاافتاده
+description: Suggest an English headword that the dictionary does not have yet.
+title: "[missing word] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the addition. Please search existing issues and the dictionary
+        first. One headword per issue is easiest to review.
+
+  - type: input
+    id: headword
+    attributes:
+      label: English headword / سرواژهٔ انگلیسی
+      description: The exact title the entry should use.
+      placeholder: example
+    validations:
+      required: true
+
+  - type: textarea
+    id: meaning
+    attributes:
+      label: Persian meaning(s) / معنی فارسی
+      description: One meaning per line. Add a POS tag if you know it.
+      render: text
+    validations:
+      required: true
+
+  - type: dropdown
+    id: pos
+    attributes:
+      label: Part of speech / نقش دستوری
+      description: Optional. Leave empty if you are not sure.
+      options:
+        - n
+        - v
+        - vt
+        - vi
+        - adj
+        - adv
+        - phrase
+        - other / نمی‌دانم
+
+  - type: textarea
+    id: related
+    attributes:
+      label: Examples or related phrases / مثال و عبارت مرتبط
+      description: Phrases must already exist as entries for links to work.
+      render: text
+
+  - type: input
+    id: source
+    attributes:
+      label: Source or reference / منبع
+      description: Optional dictionary, book, or URL.
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else / توضیح بیشتر
+      description: You can paste screenshots here.
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation / تأیید
+      options:
+        - label: I have the right to share this content, or it is my own translation.
+          required: true
