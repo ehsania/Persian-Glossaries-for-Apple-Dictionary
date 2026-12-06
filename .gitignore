@@ -26,3 +26,12 @@ __pycache__/
 # data/ contains the split source XML once the split is done.
 /data/Dictionary-backup.xml
 /data/Persian-English-Dictionary.xml
+
+# Promo video: source stays, renders and the embedded font don't
+/promo/node_modules/
+/promo/build/
+/promo/shots/
+/promo/shots-fa/
+/promo/music.wav
+/promo/doran.css
+/promo/promo-*.mp4
