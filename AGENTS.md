@@ -47,6 +47,7 @@ CSS classes: `h1`, `.fa`, `.sense`, `.field`, `.pos`, `.en`, `.related`. System 
 - Entry `id`s must be unique; no entry title may start with `@`.
 - `x-dictionary:d:<title>` links are used (by title). Whether they work inside the Look Up popup is unverified; `x-dictionary:r:<id>` is Apple's documented form.
 - Look Up popup caches: after install, quit Dictionary and host apps, toggle the dictionary in Settings, or log out. Change `CFBundleName` temporarily to verify which build is loaded.
+- Never keep an empty `DCSDictionaryXSL` key in `build/Info.plist`. When it is present but empty, Dictionary treats the first file in `Contents/Resources/` as its stylesheet. Now that `icon.icns` lives there, that file is parsed as XML, the transform fails, and every entry renders with a title but no meanings. Omit the key entirely unless a real `.xsl` is shipped.
 
 ## Definition of done for any data change
 

@@ -20,11 +20,9 @@
 	<string>Cleanup, structure and styling © 2026 Ali Ehsanfar. Content © original authors.</string>
 	<key>DCSDictionaryManufacturerName</key>
 	<string>Ali Ehsanfar</string>
-	<key>DCSDictionaryXSL</key>
-	<string></string>
 	<key>DCSDictionaryDefaultPrefs</key>
 	<dict/>
-	<key>DCSDictionaryPrefsHTML</key>
-	<string></string>
+	<key>DCSDictionaryUseSystemAppearance</key>
+	<true/>
 </dict>
 </plist>
